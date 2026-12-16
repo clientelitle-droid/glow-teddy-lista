@@ -1,0 +1,31 @@
+{
+  "project": "Glow Teddy Editor",
+  "note": "Fuentes proporcionadas por el usuario. No se han verificado disponibilidad, calidad ni autorización de redistribución.",
+  "sources": [
+    {
+      "name": "ASTRA CHILE 1",
+      "url": "http://167.249.29.107:8000/playlist.m3u8",
+      "status": "pending"
+    },
+    {
+      "name": "ASTRA CHILE 2",
+      "url": "http://190.93.229.29:8000/playlist.m3u",
+      "status": "pending"
+    },
+    {
+      "name": "ASTRA CHILE 3",
+      "url": "http://200.59.191.177:8000/playlist.m3u",
+      "status": "pending"
+    },
+    {
+      "name": "ASTRA CHILE 4",
+      "url": "http://45.181.120.147:9800/playlist.m3u",
+      "status": "pending"
+    },
+    {
+      "name": "M3U total",
+      "url": "https://m3u.cl/lista/total.m3u",
+      "status": "pending"
+    }
+  ]
+}
