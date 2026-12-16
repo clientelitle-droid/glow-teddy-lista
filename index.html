@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100b20">
+  <meta name="description" content="Glow Teddy Editor: organiza, limpia y exporta tus listas M3U.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Glow Teddy Editor</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Glow Teddy Editor inicio"><span class="bear">ʕ•ᴥ•ʔ</span><span>GLOW <b>TEDDY</b><small>PLAYLIST LAB</small></span></a>
+    <span class="version">BETA 0.1</span>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">✦ TU CENTRO DE CONTROL IPTV ✦</p>
+      <h1>Ordena tu mundo <em>en streaming.</em></h1>
+      <p class="sub">Importa, depura y organiza tus listas M3U en un solo lugar.</p>
+      <div class="actions">
+        <label class="button primary" for="fileInput">＋ Importar archivo M3U</label>
+        <button class="button secondary" id="demoBtn">Cargar ejemplo</button>
+        <input id="fileInput" type="file" accept=".m3u,.m3u8,.txt,audio/x-mpegurl,application/vnd.apple.mpegurl" hidden>
+      </div>
+      <div class="url-import"><label for="urlInput">O importar desde una URL</label><div class="url-row"><input id="urlInput" type="url" placeholder="https://servidor/lista.m3u"><button class="button secondary" id="urlBtn">Importar</button></div><small>Algunos servidores bloquean la lectura desde el navegador (CORS); en ese caso, descarga el M3U e impórtalo como archivo.</small></div>
+    </section>
+    <section class="stats" aria-label="Resumen de lista">
+      <article><span id="totalCount">0</span><small>CANALES</small></article>
+      <article><span id="groupCount">0</span><small>CATEGORÍAS</small></article>
+      <article><span id="duplicateCount">0</span><small>DUPLICADOS RETIRADOS</small></article>
+      <article><span id="filteredCount">0</span><small>FILTROS APLICADOS</small></article>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><p class="eyebrow">BIBLIOTECA</p><h2>Tu lista de canales</h2></div><div class="head-actions"><button id="cleanBtn" class="button secondary">✦ Limpiar lista</button><button id="exportBtn" class="button primary">↓ Exportar M3U</button></div></div>
+      <div class="toolbar"><input id="searchInput" type="search" placeholder="Buscar canal…"><select id="groupFilter" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option></select><label class="toggle"><input type="checkbox" id="hideAdult" checked> Ocultar contenido adulto</label><label class="toggle"><input type="checkbox" id="hideEnglish" checked> Ocultar canales íntegramente en inglés</label></div>
+      <div class="table-wrap"><table><thead><tr><th>CANAL</th><th>CATEGORÍA</th><th>FUENTE</th><th>ACCIONES</th></tr></thead><tbody id="channelRows"><tr><td colspan="4" class="empty">Todavía no hay canales. Importa una lista M3U para comenzar.</td></tr></tbody></table></div>
+      <p class="footnote">La limpieza es una sugerencia editable: revisa los resultados antes de exportar. La disponibilidad y los derechos de retransmisión deben verificarse con cada proveedor.</p>
+    </section>
+    <section class="bottom-grid"><article class="note"><span>🧸</span><div><h3>Hecho para ser ligero</h3><p>La edición se realiza en tu navegador. Tu lista de trabajo se guarda localmente en este dispositivo.</p></div></article><article class="note"><span>💜</span><div><h3>Publicación responsable</h3><p>La exportación crea un archivo M3U. Publica en un servidor solo listas y enlaces que tengas autorización para redistribuir.</p></div></article></section>
+  </main>
+  <footer>GLOW TEDDY EDITOR <span>•</span> Hecho con cariño y un toque ochentero.</footer>
+  <dialog id="editDialog"><form method="dialog" id="editForm"><div class="dialog-head"><h2>Editar canal</h2><button class="icon-btn" value="cancel" aria-label="Cerrar">×</button></div><label>Nombre<input id="editName" required></label><label>Categoría<input id="editGroup"></label><label>Dirección del stream<input id="editUrl" type="url" required></label><div class="dialog-actions"><button class="button secondary" value="cancel">Cancelar</button><button class="button primary" id="saveEdit" value="default">Guardar</button></div></form></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
